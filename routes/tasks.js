@@ -1,16 +1,20 @@
 var express = require('express');
 var router = express.Router();
+var taskSchema = require('../models/task');
 
-let tasks = [
-  { id: 1, title: 'Task 1', description: 'Description for Task 1', dueDate: '2024-07-01' },
-  { id: 2, title: 'Task 2', description: 'Description for Task 2', dueDate: '2024-07-02' },
-  { id: 3, title: 'Task 3', description: 'Description for Task 3', dueDate: '2024-07-03' }
-];
+router.get('/getTasks', async (req, res) => {
+  try {
+    const response = await taskSchema.find({});
 
-router.get('/getTasks', async (req, res, next) => {
-    let response = await taskSchema.find({});
-  res.status(200).json(response);
-}   );
+    res.status(200).json(response);
+  } catch (error) {
+    console.error('Error en getTasks:', error);
+
+    res.status(500).json({
+      message: error.message
+    });
+  }
+});
 
 /*router.post('/addTask', (req, res) => {
   const { title, description, dueDate } = req.body;
@@ -53,7 +57,7 @@ router.delete('/removeTask/:id', async (req, res) => {
         res.status(404).json({ message: 'Task not found' });
     }
   } catch (error) {
-    res.status(400).json({ message: 'Error deleting task    ' });
+    res.status(400).json({ message: 'Error deleting task    ' + error });
   } 
 });
 
