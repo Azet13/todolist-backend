@@ -4,6 +4,8 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
+var connectDB = require('./config/db');
+
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var tasksRouter = require('./routes/tasks');
@@ -11,6 +13,16 @@ var goalsRouter = require('./routes/goals');
 
 var app = express();
 
+async function initializeDatabase() {
+  try { 
+    await connectDB();
+  console.log('Database connected, starting server...');
+  } catch (err) {
+    console.error('Failed to connect to database:', err);
+  }
+}
+
+initializeDatabase();
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'jade');
