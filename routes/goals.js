@@ -8,20 +8,31 @@ let goals   = [
 ];
 
 router.get('/getGoals', (req, res) => {
-  res.json(goals);
+  res.status(200).json(goals);
 }   );
 
 router.post('/addGoal', (req, res) => {
   const { title, description, dueDate } = req.body;
-  const newGoal = { id: goals.length + 1, title, description, dueDate };
-  goals.push(newGoal);
-  res.json(newGoal);
+    if  (title && description && dueDate) {
+    const newGoal = { id: goals.length + 1, title, description, dueDate };
+        goals.push(newGoal);
+        res.status(200).json(newGoal);
+  } else {
+    res.status(400).json({ message: 'Missing required fields' });
+  }
+
+  
 });
 
 router.delete('/removeGoal/:id', (req, res) => {
-  const { id } = req.params;
+    if  (req.params.id && !isNaN(req.params.id)) {
+    const { id } = req.params;
   goals = goals.filter(goal => goal.id !== parseInt(id));
-  res.json({ message: 'Goal with id ${id} deleted' });
+  res.status(200).json({ message: 'Goal with id ${id} deleted' });
+  } else {
+    res.status(400).json({ message: 'Missing required fields' });
+  }
+  
 }); 
 
 

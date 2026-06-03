@@ -8,21 +8,29 @@ let tasks = [
 ];
 
 router.get('/getTasks', (req, res) => {
-  res.json(tasks);
+  res.status(200).json(tasks);
 }   );
 
 router.post('/addTask', (req, res) => {
   const { title, description, dueDate } = req.body;
-  const newTask = { id: tasks.length + 1, title, description, dueDate };
-  tasks.push(newTask);
-  res.json(newTask);
+    if  (title && description && dueDate) {
+    const newTask = { id: tasks.length + 1, title, description, dueDate };
+        tasks.push(newTask);
+        res.status(200).json(newTask);
+  } else {
+    res.status(400).json({ message: 'Missing required fields' });
+  }
 });
 
+
 router.delete('/removeTask/:id', (req, res) => {
-  const { id } = req.params;
+    if  (req.params.id && !isNaN(req.params.id)) {
+    const { id } = req.params;
   tasks = tasks.filter(task => task.id !== parseInt(id));
-  res.json({ message: `Task with id ${id} deleted` });
-}); 
+  res.status(200).json({ message: 'Task  with id ${id} deleted' });
+  } else {
+    res.status(400).json({ message: 'Missing required fields' });
+  }
 
-
-module.exports = router;
+});
+module.exports = router;    
